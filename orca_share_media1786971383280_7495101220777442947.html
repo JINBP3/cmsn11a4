@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Góc Thanh Xuân - Bưu Điện Kỷ Niệm</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS GIỮ NGUYÊN GIAO DIỆN XINH XẮN CỦA BẠN */
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            min-height: 100vh;
+            color: #4a4a4a;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .key-keeper-box {
+            background-color: rgba(255, 255, 255, 0.9);
+            border: 2px dashed #7e8ce0;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 600px;
+            padding: 15px 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+        .key-keeper-box h3 { color: #7e8ce0; margin: 0 0 10px 0; font-size: 18px; }
+        .key-keeper-box p { font-size: 14px; color: #666; margin: 0 0 10px 0; }
+        .key-input-group { display: flex; gap: 10px; justify-content: center; }
+        .key-input-group input { padding: 10px; border: 1px solid #7e8ce0; border-radius: 8px; font-family: inherit; outline: none; width: 60%; }
+        .key-input-group button { background: #7e8ce0; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        .key-input-group button:hover { background: #6272cc; }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 800px;
+            padding: 40px 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .image-wrapper {
+            width: 33%;
+            min-width: 220px;
+            background: white;
+            padding: 10px 10px 20px 10px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+            position: relative;
+            transform: rotate(-2deg);
+            transition: transform 0.3s ease;
+        }
+        .image-wrapper:hover { transform: rotate(0deg); }
+        .image-wrapper img { width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 4px; background-color: #f0f0f0; }
+        input[type="file"] { display: none; }
+        .upload-btn { display: inline-block; margin-top: 10px; padding: 8px 15px; background-color: #8ec5fc; color: white; border-radius: 20px; font-size: 14px; font-weight: 600; cursor: pointer; transition: 0.3s; }
+        .upload-btn:hover { background-color: #7ab3ef; }
+
+        h1 { color: #7e8ce0; font-size: 28px; margin: 10px 0; }
+        .name-input { border: none; border-bottom: 2px dashed #7e8ce0; background: transparent; font-family: inherit; font-size: inherit; font-weight: bold; color: #ff9a9e; text-align: center; width: 180px; outline: none; }
+        .subtitle { font-size: 16px; color: #666; margin-bottom: 30px; }
+
+        .form-section { background: #f8faff; padding: 25px; border-radius: 15px; width: 90%; max-width: 500px; text-align: left; box-shadow: inset 0 2px 10px rgba(0,0,0,0.02); }
+        label { font-weight: 600; color: #555; display: block; margin-top: 15px; margin-bottom: 5px; }
+        input[type="text"].sender-input, textarea, input[type="password"].secret-input { width: 100%; padding: 12px; border: 1px solid #dce4f0; border-radius: 10px; box-sizing: border-box; font-family: inherit; background: white; transition: 0.3s; }
+        input:focus, textarea:focus { border-color: #8ec5fc; outline: none; box-shadow: 0 0 8px rgba(142, 197, 252, 0.3); }
+        textarea { height: 90px; resize: none; margin-top: 5px; }
+
+        .avatar-selection { display: flex; gap: 15px; justify-content: flex-start; flex-wrap: wrap; }
+        .avatar-selection input[type="radio"] { display: none; }
+        .avatar-option { cursor: pointer; font-size: 35px; padding: 5px; border-radius: 50%; transition: 0.3s; filter: grayscale(40%); }
+        .avatar-selection input[type="radio"]:checked + .avatar-option { filter: grayscale(0%); transform: scale(1.2); background: #e0ece4; }
+
+        .emoji-bar { background: white; padding: 8px 10px; border-radius: 8px; border: 1px solid #dce4f0; display: flex; gap: 10px; margin-bottom: 5px; }
+        .emoji-bar span { cursor: pointer; font-size: 20px; transition: transform 0.2s; }
+        .emoji-bar span:hover { transform: scale(1.3); }
+
+        button.btn { color: #fff; border: none; padding: 12px 20px; font-size: 16px; border-radius: 25px; cursor: pointer; width: 100%; font-weight: bold; margin-top: 20px; transition: 0.3s; }
+        button.submit-btn { background: linear-gradient(to right, #ff9a9e 0%, #fecfef 100%); box-shadow: 0 4px 10px rgba(255, 154, 158, 0.3); }
+        button.submit-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(255, 154, 158, 0.5); }
+        button.unlock-btn { background: linear-gradient(to right, #8ec5fc 0%, #e0c3fc 100%); box-shadow: 0 4px 10px rgba(142, 197, 252, 0.3); margin-top: 15px; }
+        button.unlock-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(142, 197, 252, 0.5); }
+
+        .wishes-board { width: 100%; margin-top: 40px; display: flex; flex-direction: column; align-items: center; }
+        .wishes-title { width: 100%; text-align: center; color: #7e8ce0; border-bottom: 2px dashed #e0c3fc; padding-bottom: 10px; margin-bottom: 20px; }
+        .lock-screen { background: #fff; border: 2px dashed #dce4f0; padding: 30px; border-radius: 15px; width: 90%; max-width: 400px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .lock-screen p { color: #888; font-size: 15px; margin-bottom: 15px; }
+        #wishesContainer { width: 100%; display: none; flex-wrap: wrap; gap: 15px; justify-content: center; }
+        
+        .wish-card { background-color: white; border: 1px solid #f0f0f0; border-top: 5px solid #ffcecf; padding: 20px; border-radius: 12px; width: calc(50% - 20px); min-width: 250px; box-shadow: 0 4px 10px rgba(0,0,0,0.03); display: flex; align-items: flex-start; gap: 15px; text-align: left; animation: fadeIn 0.5s ease-in-out; }
+        .wish-avatar { font-size: 45px; }
+        .wish-content h3 { margin: 0 0 5px 0; color: #7e8ce0; font-size: 17px; }
+        .wish-content p { margin: 0; color: #555; font-size: 15px; line-height: 1.5; }
+        
+        /* Nút quay lại màn hình khóa */
+        .back-btn { display: none; margin-top: 20px; background: #dce4f0; color: #555; border: none; padding: 8px 20px; border-radius: 15px; cursor: pointer; }
+        .back-btn:hover { background: #c5d2e8; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 600px) { .wish-card { width: 100%; } .image-wrapper { width: 60%; } .key-input-group { flex-direction: column; } .key-input-group input { width: 100%; box-sizing: border-box; } }
+    </style>
+</head>
+<body>
+
+    <!-- GÓC QUẢN TRỊ VIÊN -->
+    <div class="key-keeper-box" id="keyKeeperBox">
+        <h3>🗝️ Góc Của Người Cầm Chìa Khóa</h3>
+        <p>Thiết lập mã để <b>mở hộp thư tiếp nhận</b>. Các lời chúc gửi đi sẽ được lưu vào đúng hộp thư này.</p>
+        <div class="key-input-group">
+            <input type="text" id="setupCode" placeholder="Nhập mã (VD: NAM12A)...">
+            <button onclick="thietLapMaKhoa()">Kích hoạt hộp thư</button>
+        </div>
+        <p id="currentBoxStatus" style="color: #ff9a9e; font-weight: bold; margin-top: 10px; display: none;">
+            Đang mở hộp thư nhận lời chúc mã: <span id="activeCodeDisplay"></span>
+        </p>
+    </div>
+
+    <!-- KHUNG CHÍNH -->
+    <div class="container">
+        <!-- ẢNH ĐẠI DIỆN -->
+        <div class="image-wrapper">
+            <img id="profileImage" src="https://images.unsplash.com/photo-1517457065969-90bc0224219b?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Ảnh Sinh Nhật">
+            <label for="imageUpload" class="upload-btn">📸 Đổi ảnh</label>
+            <input type="file" id="imageUpload" accept="image/*" onchange="hienThiAnh(event)">
+        </div>
+
+        <!-- TÊN -->
+        <h1>Chúc mừng sinh nhật, 
+            <input type="text" id="birthdayName" class="name-input" value="Bảo Nam" oninput="capNhatTen()">! ✨
+        </h1>
+        <p class="subtitle">Hãy gửi những lời nhắn nhủ thanh xuân đến <span id="displayName" style="font-weight:bold; color:#ff9a9e;">Bảo Nam</span> nhé!</p>
+
+        <!-- FORM NHẬP LỜI CHÚC -->
+        <div class="form-section">
+            <label for="senderName">Tên của bạn là gì?</label>
+            <input type="text" id="senderName" class="sender-input" placeholder="Ví dụ: Hoàng Anh">
+
+            <label>Chọn một icon đại diện:</label>
+            <div class="avatar-selection">
+                <label><input type="radio" name="avatar" value="🌸" checked><div class="avatar-option">🌸</div></label>
+                <label><input type="radio" name="avatar" value="🌿"><div class="avatar-option">🌿</div></label>
+                <label><input type="radio" name="avatar" value="🎸"><div class="avatar-option">🎸</div></label>
+                <label><input type="radio" name="avatar" value="🎨"><div class="avatar-option">🎨</div></label>
+                <label><input type="radio" name="avatar" value="🎧"><div class="avatar-option">🎧</div></label>
+                <label><input type="radio" name="avatar" value="📸"><div class="avatar-option">📸</div></label>
+            </div>
+
+            <label>Viết vài dòng cho tuổi mới:</label>
+            <div class="emoji-bar">
+                <span onclick="chenIcon('❤️')">❤️</span>
+                <span onclick="chenIcon('🥰')">🥰</span>
+                <span onclick="chenIcon('😂')">😂</span>
+                <span onclick="chenIcon('🎂')">🎂</span>
+                <span onclick="chenIcon('✨')">✨</span>
+                <span onclick="chenIcon('🎁')">🎁</span>
+                <span onclick="chenIcon('🎉')">🎉</span>
+                <span onclick="chenIcon('🍀')">🍀</span>
+            </div>
+            <textarea id="message" placeholder="Tuổi mới bớt trễ học lại nha..."></textarea>
+
+            <button class="btn submit-btn" onclick="guiLoiChuc()">Gửi Lời Chúc 💌</button>
+        </div>
+
+        <!-- BẢNG LỜI CHÚC -->
+        <div class="wishes-board">
+            <h2 class="wishes-title">Góc Lưu Giữ Kỷ Niệm 🎞️</h2>
+            
+            <div id="lockScreen" class="lock-screen">
+                <h3 style="margin-top: 0; color: #7e8ce0;">🔒 Hộp Thư Bí Mật</h3>
+                <p>Nhập mã số của bạn để xem những lời chúc mọi người đã dành riêng cho bạn nhé!</p>
+                <input type="password" id="secretCode" class="secret-input" placeholder="Mã của bạn...">
+                <button class="btn unlock-btn" onclick="moKhoa()">Mở Khóa Hộp Thư 🗝️</button>
+            </div>
+
+            <div id="wishesContainer">
+                <!-- Lời chúc sẽ render vào đây -->
+            </div>
+            
+            <!-- Nút đóng hộp thư -->
+            <button id="closeBoxBtn" class="back-btn" onclick="dongHopThu()">🔒 Khóa lại hộp thư</button>
+        </div>
+    </div>
+
+    <script type="module">
+        // 1. Nhập thư viện Firebase SDK
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getDatabase, ref, push, onValue } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+        // 2. Cấu hình Firebase cho dự án cmsn11a4
+        const firebaseConfig = {
+            apiKey: "AIzaSyCZKeGJHeY67DePx78z5Edu5mI1eSo9eVU",
+            authDomain: "cmsn11a4.firebaseapp.com",
+            databaseURL: "https://cmsn11a4-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "cmsn11a4",
+            appId: "1:1080047723966:web:ea2f9ffb174427230905ef"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        let maHopThuDangMo = ""; 
+        let unsubscribeWishes = null; // Dùng để dừng lắng nghe khi khóa hộp thư
+
+        // Kích hoạt hộp thư tiếp nhận
+        function thietLapMaKhoa() {
+            var maNhap = document.getElementById('setupCode').value.trim();
+            if (maNhap === "") { alert("Bạn cần nhập một mã để tạo hộp thư!"); return; }
+            maHopThuDangMo = maNhap;
+            document.getElementById('currentBoxStatus').style.display = "block";
+            document.getElementById('activeCodeDisplay').innerText = maHopThuDangMo;
+            document.getElementById('setupCode').value = "";
+            alert("✅ Đã kích hoạt hộp thư nhận lời chúc mã: " + maHopThuDangMo);
+        }
+
+        // Gửi lời chúc lên Firebase Realtime Database
+        function guiLoiChuc() {
+            if (maHopThuDangMo === "") { alert("⚠️ Chưa có hộp thư nào được mở để nhận lời chúc!"); return; }
+            var ten = document.getElementById('senderName').value.trim();
+            var loiChuc = document.getElementById('message').value.trim();
+            var avatarDuocChon = document.querySelector('input[name="avatar"]:checked').value;
+
+            if (ten === "" || loiChuc === "") { alert("Bạn quên nhập tên hoặc lời chúc mất rồi! 😅"); return; }
+
+            var mauVien = ['#ffcecf', '#a1c4fd', '#c2e9fb', '#fbc2eb', '#e2ebf0'];
+            var mauNgauNhien = mauVien[Math.floor(Math.random() * mauVien.length)];
+
+            // Đẩy lời chúc mới vào thư mục wishes của hộp thư đang mở
+            const wishesRef = ref(db, `boxes/${maHopThuDangMo}/wishes`);
+            push(wishesRef, {
+                avatar: avatarDuocChon,
+                tenNguoiGui: ten,
+                noiDung: loiChuc.replace(/\n/g, '<br>'),
+                mau: mauNgauNhien,
+                timestamp: Date.now()
+            }).then(() => {
+                alert("💌 Lời chúc đã được gửi thành công!");
+                document.getElementById('senderName').value = "";
+                document.getElementById('message').value = "";
+            });
+        }
+
+        // Mở khóa hộp thư và hiển thị lời chúc thời gian thực
+        function moKhoa() {
+            var maKiemTra = document.getElementById('secretCode').value.trim();
+            if (maKiemTra === "") { alert("Vui lòng nhập mã!"); return; }
+
+            const wishesRef = ref(db, `boxes/${maKiemTra}/wishes`);
+            if (unsubscribeWishes) unsubscribeWishes(); // Hủy lắng nghe cũ nếu có
+
+            // Lắng nghe dữ liệu thay đổi liên tục từ Firebase
+            unsubscribeWishes = onValue(wishesRef, (snapshot) => {
+                var vungHienThi = document.getElementById('wishesContainer');
+                vungHienThi.innerHTML = "";
+
+                if (!snapshot.exists()) {
+                    vungHienThi.innerHTML = "<p style='color:#888;'>Hộp thư này chưa có lời chúc nào.</p>";
+                } else {
+                    snapshot.forEach((childSnapshot) => {
+                        var lc = childSnapshot.val();
+                        var theLoiChuc = document.createElement('div');
+                        theLoiChuc.className = 'wish-card';
+                        theLoiChuc.style.borderTopColor = lc.mau;
+                        theLoiChuc.innerHTML = `
+                            <div class="wish-avatar">${lc.avatar}</div>
+                            <div class="wish-content">
+                                <h3>${lc.tenNguoiGui}</h3>
+                                <p>${lc.noiDung}</p>
+                            </div>
+                        `;
+                        // Hiện lời chúc mới nhất lên đầu
+                        vungHienThi.insertBefore(theLoiChuc, vungHienThi.firstChild);
+                    });
+                }
+                document.getElementById('lockScreen').style.display = 'none';
+                vungHienThi.style.display = 'flex';
+                document.getElementById('closeBoxBtn').style.display = 'inline-block';
+            });
+        }
+
+        function dongHopThu() {
+            if (unsubscribeWishes) { unsubscribeWishes(); unsubscribeWishes = null; }
+            document.getElementById('wishesContainer').style.display = 'none';
+            document.getElementById('closeBoxBtn').style.display = 'none';
+            document.getElementById('lockScreen').style.display = 'block';
+        }
+
+        // Đăng ký các hàm ra ngoài window để hoạt động với onclick của HTML
+        window.thietLapMaKhoa = thietLapMaKhoa;
+        window.guiLoiChuc = guiLoiChuc;
+        window.moKhoa = moKhoa;
+        window.dongHopThu = dongHopThu;
+        window.chenIcon = (icon) => {
+            var khungNhap = document.getElementById('message');
+            khungNhap.value += icon;
+            khungNhap.focus();
+        };
+        window.hienThiAnh = (event) => {
+            var input = event.target;
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+                reader.onload = (e) => { document.getElementById('profileImage').src = e.target.result; }
+                reader.readAsDataURL(input.files[0]);
+            }
+        };
+        window.capNhatTen = () => {
+            var tenMoi = document.getElementById('birthdayName').value;
+            document.getElementById('displayName').innerText = tenMoi.trim() === "" ? "bạn ấy" : tenMoi;
+        };
+    </script>
+
+</body>
+</html>
